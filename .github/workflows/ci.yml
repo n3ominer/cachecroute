@@ -1,0 +1,31 @@
+name: CI
+
+# On ne lance la CI que sur le socle et les branches de correction : les STARTERS
+# (feature/*) ont des tests « À compléter » ROUGES par conception, une CI y échouerait
+# toujours — c'est voulu, on les exclut donc du déclencheur.
+on:
+  push:
+    branches:
+      - main
+      - 'solution/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurer le JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurer Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Lint + tests unitaires + APK debug
+        run: ./gradlew lintDebug testDebugUnitTest assembleDebug
