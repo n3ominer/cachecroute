@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème de l'application (fenêtre uniquement : tout le rendu est en Compose). -->
+    <style name="Theme.CacheCrout" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cc_window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Splash : androidx.core:core-splashscreen. Fond primary en clair, background en sombre (voir values-night).
+         Le pictogramme (ic_splash_icon) tient dans le disque central de 192 dp d'une vue de 288 dp. -->
+    <style name="Theme.CacheCrout.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cc_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.CacheCrout</item>
+    </style>
+</resources>

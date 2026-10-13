@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Uniquement pour le thème XML (fenêtre, splash) : éviter le flash blanc avant Compose. Les couleurs de l'UI viennent de Color.kt. -->
+    <color name="cc_window_background">#FFF8EE</color>
+    <color name="cc_splash_background">#A5401A</color>
+</resources>

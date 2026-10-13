@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Général -->
+    <string name="app_name">CacheCrout</string>
+    <string name="app_tagline">Le garde-manger de toute la maison.</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_back">Retour</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_undo">Annuler</string>
+    <string name="action_skip">Passer</string>
+    <string name="action_next">Suivant</string>
+    <string name="action_start">Commencer</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_share">Partager</string>
+    <string name="action_send">Envoyer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_delete">Supprimer</string>
+
+    <!-- Navigation -->
+    <string name="tab_stock">Stock</string>
+    <string name="tab_courses">Courses</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_settings">Réglages</string>
+
+    <!-- Onboarding -->
+    <string name="onb1_title">Votre stock, toujours à jour</string>
+    <string name="onb1_body">Chaque article, chaque quantité, en temps réel. Consommez d’un geste, on tient le compte.</string>
+    <string name="onb2_title">Une liste de courses automatique</string>
+    <string name="onb2_body">Quand un article vient à manquer, il rejoint la liste tout seul. Plus d’oubli, plus de doublons.</string>
+    <string name="onb3_title">Toute la maison synchronisée</string>
+    <string name="onb3_body">Colocs ou famille : tout le monde voit le même stock et se coordonne dans le chat.</string>
+    <string name="a11y_onb_page">Page %1$d sur %2$d</string>
+
+    <!-- Authentification -->
+    <string name="login_title">Connexion</string>
+    <string name="login_subtitle">Content de vous revoir. Votre stock vous attend.</string>
+    <string name="signup_title">Créer un compte</string>
+    <string name="field_username">Pseudo</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Mot de passe</string>
+    <string name="field_confirm_password">Confirmer le mot de passe</string>
+    <string name="helper_username">Visible par les membres de la maison</string>
+    <string name="helper_password_min">8 caractères minimum</string>
+    <string name="err_email_invalid">Adresse email invalide</string>
+    <string name="err_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="err_login_global">Email ou mot de passe incorrect. Vérifiez vos informations.</string>
+    <string name="err_signup_global">Cette adresse email est déjà utilisée. Essayez de vous connecter.</string>
+    <string name="action_login">Se connecter</string>
+    <string name="action_signup">Créer mon compte</string>
+    <string name="action_login_loading">Connexion…</string>
+    <string name="action_signup_loading">Création…</string>
+    <string name="action_forgot_password">Mot de passe oublié ?</string>
+    <string name="login_footer_question">Pas encore de compte ?</string>
+    <string name="login_footer_action">Créer un compte</string>
+    <string name="signup_footer_question">Déjà un compte ?</string>
+    <string name="signup_footer_action">Se connecter</string>
+
+    <!-- Maison -->
+    <string name="house_welcome_title">Bienvenue !</string>
+    <string name="house_welcome_subtitle">Une dernière étape avant de commencer.</string>
+    <string name="house_create_card_title">Créer une maison</string>
+    <string name="house_create_card_body">Vous êtes le premier ? Lancez votre foyer et invitez les autres.</string>
+    <string name="house_join_card_title">Rejoindre une maison</string>
+    <string name="house_join_card_body">Vous avez un code à 4 chiffres ? Entrez-le ici.</string>
+    <string name="house_footnote">Vous pourrez changer de maison plus tard, dans les Réglages.</string>
+    <string name="house_create_screen_title">Créer une maison</string>
+    <string name="house_name_question">Comment s’appelle votre maison ?</string>
+    <string name="house_name_hint">Vos colocs verront ce nom en rejoignant.</string>
+    <string name="field_house_name">Nom de la maison</string>
+    <string name="helper_counter">%1$d / %2$d</string>
+    <string name="action_create_house">Créer la maison</string>
+    <string name="house_created_title">Maison créée !</string>
+    <string name="house_created_body"><b>%1$s</b> est prête. Partagez ce code avec vos colocs.</string>
+    <string name="invite_code_label">Code d’invitation</string>
+    <string name="action_go_stock">Accéder au stock</string>
+    <string name="join_screen_title">Rejoindre une maison</string>
+    <string name="join_title">Entrez le code</string>
+    <string name="join_body">Demandez le code à 4 chiffres à la personne qui a créé la maison.</string>
+    <string name="join_invalid">Code invalide. Vérifiez et réessayez.</string>
+    <string name="a11y_pin_group">Code à 4 chiffres</string>
+    <string name="a11y_pin_entered">%1$d chiffres saisis sur 4</string>
+    <string name="a11y_backspace">Effacer</string>
+    <string name="a11y_confirm_code">Valider le code</string>
+
+    <!-- Stock -->
+    <string name="stock_title">Stock</string>
+    <string name="stock_search_hint">Rechercher un article</string>
+    <string name="filter_all">Tout</string>
+    <string name="filter_low">Bas</string>
+    <string name="filter_out">Épuisés</string>
+    <string name="cat_frais">Frais</string>
+    <string name="cat_epicerie">Épicerie</string>
+    <string name="cat_boissons">Boissons</string>
+    <string name="cat_surgeles">Surgelés</string>
+    <string name="cat_autre">Autre</string>
+    <string name="stock_alert_below">Alerte sous %1$d</string>
+    <string name="stock_below_threshold">Sous le seuil (%1$d)</string>
+    <string name="stock_in_shopping_list">Dans les courses</string>
+    <string name="stock_out">Épuisé</string>
+    <string name="stock_empty_title">Votre garde-manger est vide</string>
+    <string name="stock_empty_body">Ajoutez votre premier article : toute la maison le verra tout de suite.</string>
+    <string name="stock_empty_action">Ajouter un article</string>
+    <string name="stock_error_title">Impossible de charger le stock</string>
+    <string name="stock_error_body">Un problème est survenu. Vérifiez votre connexion puis réessayez.</string>
+    <string name="offline_banner"><b>Hors ligne.</b> Vos modifications seront synchronisées au retour du réseau.</string>
+    <string name="snackbar_added_to_courses">%1$s ajouté aux courses</string>
+    <string name="a11y_consume_one">Consommer 1 %1$s</string>
+    <string name="a11y_item_out">%1$s : épuisé</string>
+    <string name="snackbar_code_copied">Code copié</string>
+    <string name="a11y_add_item">Ajouter un article</string>
+
+    <!-- Ajouter / détail -->
+    <string name="add_title">Ajouter un article</string>
+    <string name="field_item_name">Nom de l’article</string>
+    <string name="label_quantity">Quantité</string>
+    <string name="label_unit">Unité</string>
+    <string name="label_category">Catégorie</string>
+    <string name="label_threshold">Seuil d’alerte</string>
+    <string name="threshold_help">Prévenu quand il en reste %1$d ou moins.</string>
+    <string name="action_add_to_stock">Ajouter au stock</string>
+    <string name="a11y_decrease">Diminuer</string>
+    <string name="a11y_increase">Augmenter</string>
+    <string name="detail_last7">7 derniers jours</string>
+    <string name="detail_consumed">%1$d consommés</string>
+    <string name="detail_history">Historique</string>
+    <string name="history_took">a pris %1$d</string>
+    <string name="history_added">a ajouté %1$d</string>
+    <string name="a11y_edit_item">Modifier l’article</string>
+    <string name="a11y_delete_item">Supprimer l’article</string>
+
+    <!-- Courses -->
+    <string name="courses_title">Courses</string>
+    <string name="courses_subtitle">%1$d à acheter · %2$s</string>
+    <string name="courses_subtitle_empty">Rien à acheter · %1$s</string>
+    <string name="quick_add_hint">Ajouter à la liste</string>
+    <string name="section_to_buy">À acheter</string>
+    <string name="section_done">Déjà pris</string>
+    <string name="action_clear_done">Vider les articles pris</string>
+    <string name="item_auto_out">Épuisé · ajouté automatiquement</string>
+    <string name="item_auto_low">Stock bas · ajouté automatiquement</string>
+    <string name="item_added_by">Ajouté par %1$s</string>
+    <string name="item_taken_by">Pris par %1$s · %2$s</string>
+    <string name="tag_urgent">Urgent</string>
+    <string name="courses_empty_title">Rien à acheter pour l’instant</string>
+    <string name="courses_empty_body">Les articles épuisés ou en stock bas rejoignent la liste automatiquement. Vous pouvez aussi en ajouter à la main.</string>
+    <string name="courses_error_title">Liste indisponible</string>
+    <string name="courses_error_body">Impossible de charger la liste de courses. Réessayez dans un instant.</string>
+    <string name="a11y_courses_badge">%1$d articles à acheter</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Chat</string>
+    <string name="chat_input_hint">Écrire un message</string>
+    <string name="chat_empty_title">Lancez la conversation</string>
+    <string name="chat_empty_body">Dites bonjour à la maison, ou demandez qui passe au supermarché.</string>
+    <string name="chat_sending">Envoi…</string>
+    <string name="chat_send_failed">Échec de l’envoi</string>
+    <string name="chat_error_title">Messages indisponibles</string>
+    <string name="chat_error_body">La conversation ne s’est pas chargée. Vérifiez votre connexion.</string>
+    <string name="day_today">Aujourd’hui</string>
+    <string name="day_yesterday">Hier</string>
+    <string name="a11y_new_messages">Nouveaux messages</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="section_house">Maison</string>
+    <string name="section_appearance">Apparence</string>
+    <string name="section_language">Langue</string>
+    <string name="section_about">À propos</string>
+    <string name="row_house">Maison</string>
+    <string name="row_invite_code">Code d’invitation</string>
+    <string name="row_members">Membres</string>
+    <string name="row_leave_house">Quitter la maison</string>
+    <string name="row_theme">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="row_dynamic_colors">Couleurs dynamiques</string>
+    <string name="row_dynamic_colors_desc">Utilise les couleurs de votre fond d’écran (Android 12+).</string>
+    <string name="row_app_language">Langue de l’application</string>
+    <string name="lang_system">Système</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_en">English</string>
+    <string name="row_version">Version</string>
+    <string name="row_licenses">Licences open source</string>
+    <string name="row_privacy">Politique de confidentialité</string>
+    <string name="action_logout">Se déconnecter</string>
+    <string name="settings_footer">CacheCrout · fait avec des croûtons</string>
+    <string name="a11y_edit_profile">Modifier le profil</string>
+    <string name="a11y_copy_code">Copier le code</string>
+
+    <!-- Membres -->
+    <string name="members_title">Membres</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_member">Membre</string>
+    <string name="you_suffix">(vous)</string>
+    <string name="invite_title">Inviter des colocs</string>
+    <string name="invite_body">Partagez le code de la maison, il suffit de le saisir.</string>
+    <string name="a11y_member_options">Options pour %1$s</string>
+
+    <!-- Dialogue de déconnexion -->
+    <string name="logout_title">Se déconnecter ?</string>
+    <string name="logout_message">Vous devrez vous reconnecter pour retrouver votre maison. Le stock reste synchronisé pour les autres membres.</string>
+
+    <!-- Accessibilité générique -->
+    <string name="a11y_busy">En cours</string>
+    <string name="a11y_show_password">Afficher le mot de passe</string>
+    <string name="a11y_hide_password">Masquer le mot de passe</string>
+    <string name="a11y_loading_stock">Chargement du stock</string>
+    <string name="a11y_loading_list">Chargement de la liste</string>
+    <string name="a11y_loading_messages">Chargement des messages</string>
+</resources>

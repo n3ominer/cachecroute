@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="members_count">
+        <item quantity="one">%1$d membre</item>
+        <item quantity="other">%1$d membres</item>
+    </plurals>
+    <plurals name="to_buy_count">
+        <item quantity="one">%1$d à acheter</item>
+        <item quantity="other">%1$d à acheter</item>
+    </plurals>
+</resources>
