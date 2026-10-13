@@ -20,25 +20,28 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cachecrout.app.R
+import com.cachecrout.app.features.house.domain.House
 import com.cachecrout.app.ui.components.CcButton
 import com.cachecrout.app.ui.components.CcButtonKind
 import com.cachecrout.app.ui.components.CcConfirmDialog
 import com.cachecrout.app.ui.theme.CacheCroutTheme
-import com.cachecrout.app.ui.theme.Dimens
 import com.cachecrout.app.ui.theme.Spacing
 
 /**
- * Accueil (placeholder) : « Bonjour {pseudo} » + bouton « Se déconnecter » (avec dialogue de
- * confirmation). Les onglets Stock/Courses/Chat/Réglages sont hors périmètre.
+ * Accueil (placeholder) : « Bonjour {pseudo} », nom et code de la maison, et déconnexion
+ * (avec dialogue de confirmation). Les onglets Stock/Courses/Chat/Réglages sont hors périmètre.
  */
 @Composable
 fun HomeScreen(
     onSignedOut: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
+    val house by viewModel.house.collectAsStateWithLifecycle()
     HomeContent(
         displayName = viewModel.displayName,
+        house = house,
         onLogout = {
             viewModel.signOut()
             onSignedOut()
@@ -47,7 +50,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeContent(displayName: String?, onLogout: () -> Unit) {
+private fun HomeContent(displayName: String?, house: House?, onLogout: () -> Unit) {
     var showLogoutDialog by remember { mutableStateOf(false) }
     val cs = MaterialTheme.colorScheme
 
@@ -66,6 +69,19 @@ private fun HomeContent(displayName: String?, onLogout: () -> Unit) {
                 color = cs.onBackground,
                 textAlign = TextAlign.Center,
             )
+            if (house != null) {
+                Spacer(Modifier.height(Spacing.sm))
+                Text(
+                    text = house.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = cs.onBackground,
+                )
+                Text(
+                    text = "${stringResource(R.string.invite_code_label)} · ${house.code}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = cs.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(Spacing.sm))
             Text(
                 text = stringResource(R.string.home_placeholder_body),
@@ -103,5 +119,11 @@ private fun HomeContent(displayName: String?, onLogout: () -> Unit) {
 @Preview(name = "Accueil – sombre", showBackground = true, uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun HomeScreenPreview() {
-    CacheCroutTheme { HomeContent(displayName = "Thomas", onLogout = {}) }
+    CacheCroutTheme {
+        HomeContent(
+            displayName = "Thomas",
+            house = House(id = "lilas", name = "Coloc des Lilas", code = "4827", memberCount = 4),
+            onLogout = {},
+        )
+    }
 }

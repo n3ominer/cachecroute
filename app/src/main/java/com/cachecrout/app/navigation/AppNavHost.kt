@@ -7,16 +7,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.cachecrout.app.features.auth.presentation.LoginScreen
 import com.cachecrout.app.features.auth.presentation.SignupScreen
 import com.cachecrout.app.features.home.presentation.HomeScreen
+import com.cachecrout.app.features.house.presentation.CreateHouseScreen
+import com.cachecrout.app.features.house.presentation.HouseChoiceScreen
+import com.cachecrout.app.features.house.presentation.HouseCreatedScreen
+import com.cachecrout.app.features.house.presentation.JoinHouseScreen
 import com.cachecrout.app.features.onboarding.presentation.OnboardingScreen
 
 /**
  * Racine de navigation. Tant que `RootViewModel` renvoie `Loading`, on n'affiche rien (le splash
  * reste). Ensuite, le `NavHost` démarre sur la bonne destination et les transitions se font par
- * navigation explicite avec `popUpTo` (on ne doit pas « revenir en arrière » vers l'onboarding
- * ou l'auth une fois dépassés).
+ * navigation explicite avec `popUpTo`.
  */
 @Composable
 fun AppRoot(rootViewModel: RootViewModel = hiltViewModel()) {
@@ -34,9 +38,7 @@ fun AppRoot(rootViewModel: RootViewModel = hiltViewModel()) {
                     OnboardingScreen(
                         onFinished = {
                             rootViewModel.markOnboardingSeen()
-                            navController.navigate(Login) {
-                                popUpTo<Onboarding> { inclusive = true }
-                            }
+                            navController.navigate(Login) { popUpTo<Onboarding> { inclusive = true } }
                         },
                     )
                 }
@@ -44,7 +46,7 @@ fun AppRoot(rootViewModel: RootViewModel = hiltViewModel()) {
                     LoginScreen(
                         onNavigateToSignup = { navController.navigate(Signup) },
                         onAuthenticated = {
-                            navController.navigate(Home) { popUpTo<Login> { inclusive = true } }
+                            navController.navigate(HouseChoice) { popUpTo<Login> { inclusive = true } }
                         },
                     )
                 }
@@ -52,7 +54,37 @@ fun AppRoot(rootViewModel: RootViewModel = hiltViewModel()) {
                     SignupScreen(
                         onNavigateToLogin = { navController.popBackStack() },
                         onAuthenticated = {
-                            navController.navigate(Home) { popUpTo<Login> { inclusive = true } }
+                            navController.navigate(HouseChoice) { popUpTo<Login> { inclusive = true } }
+                        },
+                    )
+                }
+                composable<HouseChoice> {
+                    HouseChoiceScreen(
+                        onCreate = { navController.navigate(CreateHouse) },
+                        onJoin = { navController.navigate(JoinHouse) },
+                    )
+                }
+                composable<CreateHouse> {
+                    CreateHouseScreen(
+                        onBack = { navController.popBackStack() },
+                        onCreated = { code, name -> navController.navigate(HouseCreated(code, name)) },
+                    )
+                }
+                composable<HouseCreated> { entry ->
+                    val route = entry.toRoute<HouseCreated>()
+                    HouseCreatedScreen(
+                        code = route.code,
+                        name = route.name,
+                        onAccessStock = {
+                            navController.navigate(Home) { popUpTo<HouseChoice> { inclusive = true } }
+                        },
+                    )
+                }
+                composable<JoinHouse> {
+                    JoinHouseScreen(
+                        onBack = { navController.popBackStack() },
+                        onJoined = {
+                            navController.navigate(Home) { popUpTo<HouseChoice> { inclusive = true } }
                         },
                     )
                 }
@@ -72,6 +104,7 @@ fun AppRoot(rootViewModel: RootViewModel = hiltViewModel()) {
 private fun StartDestination.toRoute(): Any = when (this) {
     StartDestination.Onboarding -> Onboarding
     StartDestination.Auth -> Login
+    StartDestination.House -> HouseChoice
     StartDestination.Home -> Home
-    StartDestination.Loading -> Home // inatteignable : on n'affiche pas le NavHost en Loading
+    StartDestination.Loading -> Home // inatteignable
 }
