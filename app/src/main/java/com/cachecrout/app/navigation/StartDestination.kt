@@ -14,6 +14,9 @@ sealed interface StartDestination {
     /** Onboarding pas encore vu. */
     data object Onboarding : StartDestination
 
+    /** Onboarding vu mais utilisateur non connecté. */
+    data object Auth : StartDestination
+
     /** Accueil (placeholder tant que les onglets n'existent pas). */
     data object Home : StartDestination
 }
