@@ -1,0 +1,24 @@
+google-services.json — FICHIER DE DÉMONSTRATION (valeurs FACTICES)
+===================================================================
+
+Ce fichier contient des valeurs bidon (projet « demo-cachecrout », clé
+« AIzaSyDEMO-FAKE-... »). Il sert UNIQUEMENT à ce que le plugin `google-services`
+ne casse pas la compilation et à faire tourner l'app contre l'ÉMULATEUR Firebase Auth.
+Il ne permet PAS de se connecter au vrai Firebase.
+
+POUR UTILISER FIREBASE EN CONDITIONS RÉELLES
+--------------------------------------------
+Remplacer ce fichier par le `google-services.json` du vrai projet Firebase
+(Console Firebase → Paramètres du projet → vos applications → Android).
+Voir `docs/FIREBASE.md` (création du projet, SHA-1, activation Email/Password).
+
+NE PAS COMMITER LE VRAI FICHIER PAR ERREUR
+------------------------------------------
+Une fois le vrai fichier posé en local, dire à Git de l'ignorer sans le retirer
+du dépôt :
+
+    git update-index --skip-worktree app/google-services.json
+
+Pour revenir en arrière (ex. pour mettre à jour le fichier de démo versionné) :
+
+    git update-index --no-skip-worktree app/google-services.json
