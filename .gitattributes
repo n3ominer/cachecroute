@@ -1,0 +1,19 @@
+# Normalisation des fins de ligne : LF dans le dépôt pour tout le texte.
+* text=auto eol=lf
+
+# Scripts shell : toujours LF (sinon ils ne s'exécutent pas sous Unix).
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Scripts Windows : CRLF.
+*.bat text eol=crlf
+
+# Fichiers binaires : jamais de conversion.
+*.png binary
+*.webp binary
+*.jpg binary
+*.jar binary
+*.keystore binary
+*.jks binary
+*.ttf binary
+*.otf binary

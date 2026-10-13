@@ -1,0 +1,26 @@
+# === Android / Gradle ===
+build/
+app/build/
+.gradle/
+.kotlin/
+local.properties
+captures/
+*.keystore
+*.jks
+
+# On garde le wrapper Gradle (gradlew, gradle/wrapper/*) et gradle/libs.versions.toml :
+# ils doivent être versionnés pour que le projet se construise partout.
+
+# === Android Studio / IntelliJ (ignore partiel) ===
+.idea/*
+!.idea/
+.idea/**
+# (On ne versionne aucun réglage d'IDE : chaque poste a le sien.)
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Divers ===
+*.log
+local.firebase.json
