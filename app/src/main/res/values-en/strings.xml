@@ -211,4 +211,15 @@
     <string name="a11y_loading_stock">Loading stock</string>
     <string name="a11y_loading_list">Loading the list</string>
     <string name="a11y_loading_messages">Loading messages</string>
+
+    <!-- Auth / errors added (session 1) -->
+    <string name="err_pseudo_required">A username is required</string>
+    <string name="err_network">No connection. Check your network and try again.</string>
+    <string name="err_too_many">Too many attempts. Wait a moment and try again.</string>
+    <string name="err_weak_password">Password too weak (8 characters minimum).</string>
+    <string name="err_generic">Something went wrong. Try again.</string>
+
+    <!-- Home (placeholder) -->
+    <string name="home_greeting">Hello %1$s</string>
+    <string name="home_placeholder_body">Your space is ready. Stock, Shopping and Chat tabs are coming soon.</string>
 </resources>
