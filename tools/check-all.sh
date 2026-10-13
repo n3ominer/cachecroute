@@ -30,6 +30,9 @@ run() { git checkout -q "$1" 2>/dev/null || { echo "  (branche $1 absente)"; ret
 check() {
   local branch="$1" expect_tests="$2"   # expect_tests = green|red
   run "$branch" || return
+  # On repart d'un build propre : sinon les classes générées (Hilt/KSP) d'une autre branche
+  # peuvent polluer la compilation incrémentale après un changement de branche.
+  rm -rf app/build
   local a l t verdict="OK"
   $GRADLE assembleDebug >/dev/null 2>&1 && a="PASS" || a="FAIL"
   $GRADLE lintDebug     >/dev/null 2>&1 && l="PASS" || l="FAIL"
