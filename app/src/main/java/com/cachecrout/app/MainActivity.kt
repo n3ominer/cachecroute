@@ -4,8 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.cachecrout.app.navigation.AppRoot
+import com.cachecrout.app.navigation.RootViewModel
+import com.cachecrout.app.navigation.StartDestination
 import com.cachecrout.app.ui.theme.CacheCroutTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -13,24 +16,29 @@ import dagger.hilt.android.AndroidEntryPoint
  * Unique activité de l'app (architecture « single-activity » + Navigation Compose).
  *
  * PÉDAGO : l'ordre est important.
- *  1. `installSplashScreen()` AVANT `super.onCreate` → le splash système s'affiche
- *     immédiatement (thème `Theme.CacheCrout.Splash`), puis bascule sur `Theme.CacheCrout`.
- *  2. `enableEdgeToEdge()` → l'app dessine derrière les barres système (edge-to-edge).
- *  3. `setContent { CacheCroutTheme { ... } }` → tout le rendu est en Compose.
+ *  1. `installSplashScreen()` AVANT `super.onCreate`.
+ *  2. On GARDE le splash tant que `RootViewModel` n'a pas tranché l'écran de départ
+ *     (`setKeepOnScreenCondition`) — **sans délai artificiel**.
+ *  3. `enableEdgeToEdge()` puis `setContent { CacheCroutTheme { AppRoot() } }`.
  *
- * NB : on utilise `ComponentActivity` (et non `AppCompatActivity`) car le thème de marque
- * hérite d'un thème Material et non AppCompat. Le changement de thème/langue dans l'app
- * (écran Réglages) est hors périmètre des séances ; il demandera `AppCompatActivity`.
+ * `by viewModels()` donne l'instance de `RootViewModel` de l'activité ; on la passe à `AppRoot`
+ * pour que le splash et la navigation partagent le même état.
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val rootViewModel: RootViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition {
+            rootViewModel.startDestination.value is StartDestination.Loading
+        }
         enableEdgeToEdge()
         setContent {
             CacheCroutTheme {
-                AppRoot()
+                AppRoot(rootViewModel)
             }
         }
     }
