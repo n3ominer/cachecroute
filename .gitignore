@@ -11,6 +11,10 @@ captures/
 # On garde le wrapper Gradle (gradlew, gradle/wrapper/*) et gradle/libs.versions.toml :
 # ils doivent être versionnés pour que le projet se construise partout.
 
+# Critères de JVM du démon Gradle : régénéré par l'outillage et peut forcer un JDK exotique
+# (JDK 25). On ne le versionne pas : le build tourne sur le JDK du lanceur (JDK 17 requis).
+gradle/gradle-daemon-jvm.properties
+
 # === Android Studio / IntelliJ (ignore partiel) ===
 .idea/*
 !.idea/
