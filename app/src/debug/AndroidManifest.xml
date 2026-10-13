@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Activité de démonstration présente UNIQUEMENT en build debug (src/debug).
+         Elle apparaît comme une seconde icône « CacheCrout États » sur l'appareil. -->
+    <application>
+        <activity
+            android:name="com.cachecrout.app.debug.AuthStatesActivity"
+            android:exported="true"
+            android:label="CacheCrout États"
+            android:theme="@style/Theme.CacheCrout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
