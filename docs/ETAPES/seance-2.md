@@ -13,8 +13,10 @@
 ### S2-01 · Domaine Maison
 - **Notion** : modèle `House`, interface `HouseRepository`, implémentation `InMemory`,
   générateur de code **pur et injectable** (graine pour les tests).
-- **À faire** : `createHouse(name)`, `joinHouse(code)`, `currentHouse(): Flow<House?>` ;
+- **À faire** : `createHouse(name)`, `joinHouse(code)`, `enter(code)`, `currentHouse(): Flow<House?>` ;
   maison pré-remplie « Coloc des Lilas » / **4827** ; code à 4 chiffres **sans doublon**.
+  Attention : `createHouse` fabrique la maison mais ne la rend PAS courante — sinon l'écran de
+  succès (S2-04) serait court-circuité. C'est `enter(code)` qui l'active.
 - **Réussite** : `HouseCodeGeneratorTest` et `HouseRepositoryTest` passent au vert.
 
 ### S2-02 · Écran de choix
@@ -56,7 +58,7 @@
 - **À faire** : onboarding non vu → onboarding ; non connecté → auth ; connecté **sans maison** →
   Maison ; avec maison → accueil. Un seul endroit, **tableau de vérité commenté**.
 - **À faire** : l'accueil affiche le nom de la maison et son code.
-- **Réussite** : `StartDestinationTest` passe au vert ; passe d'accessibilité à 200 % OK sur
+- **Réussite** : `RootViewModelTest` passe au vert ; passe d'accessibilité à 200 % OK sur
   Connexion, Inscription, Choix, Rejoindre.
 
 ---

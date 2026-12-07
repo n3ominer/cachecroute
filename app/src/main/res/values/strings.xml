@@ -110,6 +110,7 @@
     <string name="a11y_consume_one">Consommer 1 %1$s</string>
     <string name="a11y_item_out">%1$s : épuisé</string>
     <string name="snackbar_code_copied">Code copié</string>
+    <string name="share_house_code">Rejoins notre coloc sur CacheCroûte avec le code %1$s</string>
     <string name="a11y_add_item">Ajouter un article</string>
 
     <!-- Ajouter / détail -->

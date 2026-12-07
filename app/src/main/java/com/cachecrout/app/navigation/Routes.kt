@@ -21,4 +21,17 @@ object Login
 object Signup
 
 @Serializable
+object HouseChoice
+
+@Serializable
+object CreateHouse
+
+/** Écran de succès : le code et le nom sont passés en arguments TYPÉS. */
+@Serializable
+data class HouseCreated(val code: String, val name: String)
+
+@Serializable
+object JoinHouse
+
+@Serializable
 object Home

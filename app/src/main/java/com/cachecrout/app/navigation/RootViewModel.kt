@@ -3,6 +3,7 @@ package com.cachecrout.app.navigation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cachecrout.app.features.auth.domain.AuthRepository
+import com.cachecrout.app.features.house.domain.HouseRepository
 import com.cachecrout.app.features.onboarding.domain.OnboardingRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -19,22 +21,25 @@ import javax.inject.Inject
  * Décide de l'écran de départ. **Seul endroit** qui porte cette décision.
  *
  * PÉDAGO :
- *  - `combine(...)` fusionne plusieurs flux en un seul état : le drapeau d'onboarding, la session
- *    d'authentification, et la durée minimale du splash. Tant qu'une source n'a rien émis, on reste
- *    sur `Loading` (le splash reste à l'écran, voir `MainActivity.setKeepOnScreenCondition`).
- *  - Les sources sont RÉACTIVES : se connecter (session non-nulle) ou se déconnecter (session
- *    nulle) recalcule l'état de départ tout seul. En séance 2, on ajoutera la maison.
+ *  - `combine(...)` fusionne quatre flux en un seul état : le drapeau d'onboarding, la session
+ *    d'authentification, la maison courante, et la durée minimale du splash. Tant qu'une source n'a
+ *    rien émis, on reste sur `Loading` (le splash reste à l'écran, voir
+ *    `MainActivity.setKeepOnScreenCondition`).
+ *  - Les sources sont RÉACTIVES : se connecter, se déconnecter, entrer dans une maison ou la
+ *    rejoindre recalcule l'état de départ tout seul.
  *
  * Tableau de vérité :
- *   durée de splash non écoulée        → Loading
- *   onboardingSeen == false            → Onboarding
- *   onboardingSeen && user == null     → Auth
- *   onboardingSeen && user != null     → Home
+ *   durée de splash non écoulée                        → Loading
+ *   onboardingSeen == false                            → Onboarding
+ *   onboardingSeen && user == null                     → Auth
+ *   onboardingSeen && user != null && house == null     → House
+ *   onboardingSeen && user != null && house != null     → Home
  */
 @HiltViewModel
 class RootViewModel @Inject constructor(
     private val onboardingRepository: OnboardingRepository,
     authRepository: AuthRepository,
+    houseRepository: HouseRepository,
 ) : ViewModel() {
 
     /**
@@ -58,12 +63,14 @@ class RootViewModel @Inject constructor(
         combine(
             onboardingRepository.onboardingSeen,
             authRepository.authState,
+            houseRepository.currentHouse(),
             splashDelayElapsed.asStateFlow(),
-        ) { seen, user, splashDone ->
+        ) { seen, user, house, splashDone ->
             when {
                 !splashDone -> StartDestination.Loading
                 !seen -> StartDestination.Onboarding
                 user == null -> StartDestination.Auth
+                house == null -> StartDestination.House
                 else -> StartDestination.Home
             }
         }.stateIn(
@@ -71,6 +78,18 @@ class RootViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = StartDestination.Loading,
         )
+
+    /**
+     * Instantané « l'utilisateur a-t-il déjà une maison courante ? », lu au moment où l'on quitte
+     * le flux d'authentification.
+     *
+     * PÉDAGO : se reconnecter dans la même session ne fait pas perdre la maison (le repository est
+     * un singleton). Sans ce drapeau, on renverrait l'utilisateur sur l'écran de choix alors qu'il
+     * a déjà un foyer. `Eagerly` garantit que la valeur est à jour avant le premier clic.
+     */
+    val hasHouse: StateFlow<Boolean> = houseRepository.currentHouse()
+        .map { it != null }
+        .stateIn(scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = false)
 
     /** Appelé quand l'utilisateur termine (ou passe) l'onboarding. */
     fun markOnboardingSeen() {

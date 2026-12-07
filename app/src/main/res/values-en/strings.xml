@@ -110,6 +110,7 @@
     <string name="a11y_consume_one">Use 1 %1$s</string>
     <string name="a11y_item_out">%1$s: out of stock</string>
     <string name="snackbar_code_copied">Code copied</string>
+    <string name="share_house_code">Join our place on CacheCroûte with the code %1$s</string>
     <string name="a11y_add_item">Add an item</string>
 
     <!-- Ajouter / détail -->
