@@ -8,7 +8,7 @@ Chat / Réglages ne sont PAS implémentés (écran d'accueil placeholder).
 - Package / applicationId : `com.cachecrout.app`
 - Architecture : MVVM léger, découpage par feature (`presentation` / `domain` / `data`).
 - DI : Hilt (KSP). Navigation : Navigation Compose, routes typées. Local : DataStore.
-- Auth : Firebase Auth, avec `FakeAuthRepository` de secours (`-PuseFakeAuth=true`).
+- Auth : `FakeAuthRepository` par défaut (hors réseau) ; Firebase Auth via `-PuseFakeAuth=false`.
 
 Voir `docs/` : `PROFESSEUR.md`, `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `FIREBASE.md`,
 `ETAPES/`. Carte des branches dans `README.md` et `docs/PROFESSEUR.md`.

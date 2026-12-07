@@ -70,7 +70,7 @@ puis repartir de `feature/auth`.
 | Étape | Live | Étudiants | Durée |
 |---|---|---|---|
 | S1-05 | `core/Validators.kt` (email, mot de passe ≥ 8, confirmation, pseudo) | font passer `ValidatorsTest` (rouge → vert) | 15 |
-| S1-06 | `AuthUiState` **unique** → les 5 états ; `LoginScreen`/`SignupScreen` ; page debug `auth-states` | complètent l'UI, observent les `@Preview` | 30 |
+| S1-06 | `AuthUiState` **unique** → les 5 états ; `LoginScreen`/`SignupScreen` ; `@Preview` des états | complètent l'UI, observent les `@Preview` | 30 |
 | S1-07 | Validation branchée au clic (sans réseau encore) | testent les erreurs de champ | 12 |
 
 ### Partie C — Firebase Auth (≈ 50 min) · tags `auth-step-04..06`
@@ -82,7 +82,7 @@ puis repartir de `feature/auth`.
 | S1-11 | Accueil « Bonjour {pseudo} » + déconnexion (`CcConfirmDialog`) | parcours complet | 5 |
 
 **Marge ≈ 15 min.** **Décrochages** : SDK, `google-services.json`, SHA-1, émulateur Auth (hôte
-`10.0.2.2`). *Plan B réseau* : `-PuseFakeAuth=true` (compte `demo@cachecrout.app` / `motdepasse1`).
+`10.0.2.2`). *Plan B réseau* : le mode Fake, actif par défaut (compte `demo@cachecrout.app` / `motdepasse1`).
 
 ---
 

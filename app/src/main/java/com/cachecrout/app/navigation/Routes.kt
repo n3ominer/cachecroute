@@ -15,4 +15,10 @@ import kotlinx.serialization.Serializable
 object Onboarding
 
 @Serializable
+object Login
+
+@Serializable
+object Signup
+
+@Serializable
 object Home

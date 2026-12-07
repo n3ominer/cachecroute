@@ -46,8 +46,8 @@
 - **Notion** : un **seul** `AuthUiState` produit les **5 états** (vide, rempli, erreur de champ,
   erreur globale, chargement). Pas 5 écrans.
 - **À faire** : `LoginScreen` et `SignupScreen` (en-tête `AuthHeroShape`, `CcTextField`,
-  `CcPasswordField`, `CcButton`, `ErrorCard`). Page debug `auth-states` + `@Preview` des 5 états.
-- **Réussite** : la page debug montre les 5 états côte à côte, clair + sombre.
+  `CcPasswordField`, `CcButton`, `ErrorCard`), plus les `@Preview` des états.
+- **Réussite** : les `@Preview` montrent les états (vide / rempli / erreur globale), clair + sombre.
 
 ### S1-07 · Validation au clic
 - **À faire** : au clic, valider → afficher erreurs de champ / `ErrorCard`.
@@ -59,7 +59,7 @@
 
 ### S1-08 · `AuthRepository` + `FakeAuthRepository`
 - **Notion** : interface dans `domain`, implémentations dans `data`, sélection par Hilt.
-- **Réussite** : l'app compile ; en mode `-PuseFakeAuth=true` on peut créer un compte local.
+- **Réussite** : l'app compile ; en mode Fake (défaut) on peut créer un compte local.
 
 ### S1-09 · `FirebaseAuthRepository` + mapping des erreurs
 - **Notion** : `FirebaseAuth`, `updateProfile(displayName)`, fonction pure de mapping.
@@ -84,4 +84,4 @@ déconnexion fonctionnel (mode émulateur Auth ou Fake).
 ## En retard ?
 - Repartir d'une base correcte : `tools/goto.sh solution splash-onboarding` ou un tag
   (`tools/goto.sh auth-step-05`).
-- Pour la partie C sans réseau : `./gradlew installDebug -PuseFakeAuth=true`.
+- Pour la partie C sans réseau : `./gradlew installDebug` (mode Fake par défaut).

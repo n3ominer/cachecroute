@@ -30,9 +30,9 @@ Prérequis : **JDK 17**, Android Studio (ou SDK Android + `local.properties` ave
 ./gradlew testDebugUnitTest
 
 # Trois modes d'authentification (voir docs/FIREBASE.md) :
-./gradlew installDebug                          # Firebase réel (nécessite un vrai google-services.json)
-./gradlew installDebug -PuseAuthEmulator=true   # Émulateur Firebase Auth (10.0.2.2:9099)
-./gradlew installDebug -PuseFakeAuth=true        # Aucun réseau : FakeAuthRepository (demo@cachecrout.app / motdepasse1)
+./gradlew installDebug                                            # DÉFAUT : FakeAuthRepository, aucun réseau (demo@cachecrout.app / motdepasse1)
+./gradlew installDebug -PuseFakeAuth=false -PuseAuthEmulator=true # Émulateur Firebase Auth (10.0.2.2:9099)
+./gradlew installDebug -PuseFakeAuth=false                        # Firebase réel (nécessite un vrai google-services.json)
 ```
 
 ## Structure du dépôt

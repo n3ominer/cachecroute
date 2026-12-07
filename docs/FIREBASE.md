@@ -1,14 +1,18 @@
 # Firebase Authentication — mise en place et dépannage
 
-Trois modes d'exécution, du plus réel au plus robuste :
+Trois modes d'exécution, du plus robuste au plus réel :
 
 | Mode | Commande | Quand |
 |---|---|---|
-| **Réel** | `./gradlew installDebug` | Vrai projet Firebase (vrai `google-services.json`) |
-| **Émulateur Auth** | `./gradlew installDebug -PuseAuthEmulator=true` | En salle, sans compte réel, contrôle total |
-| **Fake (hors réseau)** | `./gradlew installDebug -PuseFakeAuth=true` | Plan B si le Wi-Fi tombe |
+| **Fake (hors réseau)** — *défaut* | `./gradlew installDebug` | Sans réseau ni projet Firebase : l'app tourne telle quelle |
+| **Émulateur Auth** | `./gradlew installDebug -PuseFakeAuth=false -PuseAuthEmulator=true` | En salle, sans compte réel, contrôle total |
+| **Réel** | `./gradlew installDebug -PuseFakeAuth=false` | Vrai projet Firebase (vrai `google-services.json`) |
 
 Compte de démonstration du mode Fake : **`demo@cachecrout.app` / `motdepasse1`**.
+
+> Pourquoi le Fake par défaut ? Le `google-services.json` versionné ne contient que des valeurs
+> factices : sans vrai fichier, le mode Réel ne peut pas authentifier. La version iOS fait le même
+> choix (`AppDependencies` y injecte `FakeAuthService` par défaut).
 
 ---
 
@@ -66,7 +70,7 @@ Le branchement se fait dans le code via `Firebase.auth.useEmulator(host, port)` 
 ## C. Plan B sans réseau : Fake
 
 ```
-./gradlew installDebug -PuseFakeAuth=true
+./gradlew installDebug
 ```
 Hilt injecte alors `FakeAuthRepository` (en mémoire) au lieu de l'implémentation Firebase.
 Idéal si le Wi-Fi de la salle tombe : l'inscription/connexion fonctionnent en local.
@@ -77,8 +81,8 @@ Idéal si le Wi-Fi de la salle tombe : l'inscription/connexion fonctionnent en l
 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
-| `installDebug` échoue : `google-services.json` invalide | vrai fichier manquant | utiliser `-PuseAuthEmulator=true` ou `-PuseFakeAuth=true` |
+| `installDebug` échoue : `google-services.json` invalide | vrai fichier manquant | rester sur le mode Fake (défaut) ou utiliser `-PuseAuthEmulator=true` |
 | L'app ne joint pas l'émulateur (`NETWORK_ERROR`) | mauvais hôte | appareil physique : `-PauthEmulatorHost=<IP machine>:9099` ; émulateur Android : `10.0.2.2:9099` |
-| Wi-Fi de la salle capricieux | réseau filtré | **plan B** `-PuseFakeAuth=true` |
+| Wi-Fi de la salle capricieux | réseau filtré | **plan B** : mode Fake (défaut, sans option) |
 | `EMAIL_EXISTS` en boucle sur l'émulateur | comptes persistés | relancer l'émulateur sans `--import`, ou vider dans l'UI `localhost:4000` |
 | Trop de tentatives (`TOO_MANY_REQUESTS`) | essais répétés en vrai | passer à l'émulateur |

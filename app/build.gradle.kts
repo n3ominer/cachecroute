@@ -12,10 +12,14 @@ plugins {
 }
 
 // Propriétés de ligne de commande (voir docs/FIREBASE.md) :
-//   -PuseFakeAuth=true        → injecte FakeAuthRepository (aucun réseau).
+//   -PuseFakeAuth=false       → injecte FirebaseAuthRepository (le vrai Firebase).
 //   -PuseAuthEmulator=true    → Firebase Auth pointe vers l'émulateur local.
 //   -PauthEmulatorHost=host:port (défaut 10.0.2.2:9099, l'hôte vu depuis l'émulateur Android).
-val useFakeAuth = (project.findProperty("useFakeAuth") as String?)?.toBoolean() ?: false
+//
+// Par DÉFAUT on branche `FakeAuthRepository` : l'app tourne sans réseau ni projet Firebase, comme
+// la version iOS (`AppDependencies` y injecte `FakeAuthService` par défaut). Le `google-services.json`
+// versionné ne contient que des valeurs factices ; il faut le remplacer pour passer en Firebase réel.
+val useFakeAuth = (project.findProperty("useFakeAuth") as String?)?.toBoolean() ?: true
 val useAuthEmulator = (project.findProperty("useAuthEmulator") as String?)?.toBoolean() ?: false
 val authEmulatorHost = (project.findProperty("authEmulatorHost") as String?) ?: "10.0.2.2:9099"
 
@@ -92,8 +96,9 @@ dependencies {
     // DataStore
     implementation(libs.androidx.datastore.preferences)
 
-    // Coroutines
+    // Coroutines (+ await() sur les Task Firebase)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     // Hilt
     implementation(libs.hilt.android)
